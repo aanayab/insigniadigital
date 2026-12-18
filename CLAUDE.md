@@ -11,7 +11,7 @@ This is the Insignia Digital website. It has two parts:
 - `site/`: a cleaned static export of the former WordPress site. It has no PHP, database or runnable WordPress.
 - `contact-api/`: a Spring Boot 3.5 / Java 21 service. It receives the homepage contact form and sends it by SMTP. It stores nothing.
 
-Compose, Nginx and routing live in the separate repo `../insigniadigital-docker`. Don't add them here. `contact-api/Dockerfile` stays in this repo.
+Compose, Nginx and routing live in the private repo under `../inow3b-infra/QAS/insigniadigital/` and `../inow3b-infra/PROD/insigniadigital/`. Don't add them here. `contact-api/Dockerfile` stays in this repo.
 
 ## Commands
 
@@ -26,7 +26,7 @@ set -a; source ../.env; set +a; mvn spring-boot:run          # run API on :8080 
 
 Without SMTP credentials the API still starts and passes health checks (`/actuator/health`). A real submission then returns `502 {"status":"unavailable"}`.
 
-Preview the static site from the repo root with `python3 -m http.server 8000 --directory site`. That server only serves static files, so `/api/contact` won't work there. To test the form end to end, use the `../insigniadigital-docker` stack, which serves the site and the API from the same origin.
+Preview the static site from the repo root with `python3 -m http.server 8000 --directory site`. That server only serves static files, so `/api/contact` won't work there. To test the form end to end, use the local stack described in `../inow3b-infra/docs/insigniadigital/README.md`, which serves the site and the API from the same origin.
 
 No linter or formatter is configured.
 

@@ -2,7 +2,8 @@
 
 Código de la presencia web de Insignia Digital. Este repositorio contiene el
 sitio estático y la API del formulario; la infraestructura de ejecución vive
-separada en `../insigniadigital-docker`.
+en el repositorio privado `inow3b-infra`, en `QAS/insigniadigital/` y
+`PROD/insigniadigital/`.
 
 ## Estructura
 
@@ -13,8 +14,8 @@ contact-api/   API Spring Boot 3.5.16 / Java 21 para entrega por SMTP.
 
 No contiene WordPress ejecutable, PHP, base de datos, Compose, Nginx ni
 credenciales. El `Dockerfile` de `contact-api` vive junto al código porque define
-cómo se construye su artefacto; la operación del stack permanece separada en
-`../insigniadigital-docker`. El estado interno de JetBackup y los plugins de
+cómo se construye su artefacto; la guía de operación y desarrollo local está en
+`../inow3b-infra/docs/insigniadigital/README.md`. El estado interno de JetBackup y los plugins de
 respaldo sin uso fueron excluidos antes de incorporar el export.
 
 ## Formulario
