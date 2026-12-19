@@ -27,3 +27,15 @@ Follow `ContactApiIntegrationTest` with JUnit 5, MockMvc, and Mockito. Name inte
 ## Commits and Pull Requests
 
 Use short Spanish commit subjects in the present tense, as in `fix: elimina marcador predictivo del menú`. History also includes unprefixed subjects. In pull requests, describe the change, link any related issue, list checks performed, and include screenshots for visible site changes.
+
+<!-- sdd-compartido-v1 -->
+## Desarrollo guiado por especificaciones
+
+Para funcionalidades y cambios de comportamiento, lee `docs/SDD.md`. Usa la spec de `docs/specs/` como contrato, el plan por fases de `docs/plans/` y la evidencia de `docs/reports/`. Si retomas trabajo, revisa Estado antes de editar. Mantén las reglas específicas del proyecto. Usa pruebas derivadas del contrato antes de implementar y verifica cada criterio al cerrar la fase.
+
+Habilidades en `.agents/skills/` y roles en `.codex/agents/`. Para cambios pequeños sin impacto funcional, aplica verificaciones proporcionales.
+
+<!-- sdd-auto-v1 -->
+## Delegación automática
+
+Ante cada requerimiento de desarrollo, usa automáticamente las habilidades locales aplicables y delega en subagentes especializados. Lanza en paralelo las tareas independientes en el mismo turno, sin pedir nombres ni confirmación para delegar. Solo el coordinador reparte tareas. Los subagentes no delegan. Lee la sección de coordinación en `docs/SDD.md` y, si existe, el catálogo `docs/Agentes-SDD.md`. Respeta el alcance del usuario, las restricciones de cada herramienta y los permisos del proyecto.

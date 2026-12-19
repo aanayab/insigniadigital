@@ -15,3 +15,7 @@
 *.pfx
 *.jks
 contact-api/target/
+
+# SDD compartido
+/.claude/settings.local.json
+/.claude/worktrees/

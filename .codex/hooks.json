@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|apply_patch|ApplyPatch",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "for s in generar-spec plan-sdd tests-no-regresion verificar-sdd smoke; do a=\".agents/skills/$s/SKILL.md\"; b=\".claude/skills/$s/SKILL.md\"; if [ -f \"$a\" ] && [ -f \"$b\" ] && ! cmp -s \"$a\" \"$b\"; then echo \"SDD: sincroniza $s entre Codex y Claude\" >&2; exit 2; fi; done",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}
