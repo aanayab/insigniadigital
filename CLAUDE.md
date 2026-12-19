@@ -72,3 +72,9 @@ Habilidades en `.claude/skills/` y roles en `.claude/agents/`. Para cambios pequ
 ## Delegación automática
 
 Ante cada requerimiento de desarrollo, usa automáticamente las habilidades locales aplicables y delega en subagentes especializados. Lanza en paralelo las tareas independientes en el mismo turno, sin pedir nombres ni confirmación para delegar. Solo el coordinador reparte tareas. Los subagentes no delegan. Lee la sección de coordinación en `docs/SDD.md` y, si existe, el catálogo `docs/Agentes-SDD.md`. Respeta el alcance del usuario, las restricciones de cada herramienta y los permisos del proyecto.
+
+## Credenciales locales para tareas autorizadas
+
+Si una tarea necesita autenticación, conserva el llavero o el mecanismo ya configurado. Si el proyecto está en su workspace habitual, puedes usar `../.env.agents.local` desde la raíz del repositorio. Confirma primero que la carpeta superior sea el workspace esperado y que el archivo pertenezca al usuario y tenga permisos privados. Nunca muestres su contenido ni pidas secretos en el chat. Si falta un dato, indica únicamente la clave y la ruta.
+
+Usa un proceso local que seleccione solo las claves necesarias, ignore líneas vacías y comentarios y separe cada línea en el primer `=` sin interpretar el valor. Omite valores vacíos. No ejecutes el archivo ni lo cargues globalmente. Pasa los valores solo al proceso autorizado, sin argumentos visibles, trazas, registros ni artefactos. Verifica el destino y el ambiente antes de usarlos. Las credenciales no conceden permisos adicionales. No incluyas el archivo en Git, paquetes o contextos de construcción.
